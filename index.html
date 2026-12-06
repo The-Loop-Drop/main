@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Loop Drop · Hand-hooked crochet by Ashley</title>
+<meta name="description" content="Bold, hand-made crochet hats, blankets and statement pieces by Ashley, released in small limited drops. Shop what's in stock or pre-order the next drop.">
+<meta property="og:title" content="The Loop Drop · Hand-hooked crochet by Ashley">
+<meta property="og:description" content="Limited crochet drops: ruffle hats, pie berets, chunky blankets and more. Pre-order before the spots are gone.">
+<meta property="og:image" content="images/products/blanket-cranberry-closeup.jpg">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="images/brand/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/archivo-black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="announce" id="announce" hidden></div>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="logo" href="#top" aria-label="The Loop Drop home"><span data-setting="site_name">The Loop Drop</span><span class="dot">.</span></a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        <li><a href="#drop">Current drop</a></li>
+        <li><a href="#instock">In stock</a></li>
+        <li><a href="#custom">Custom</a></li>
+        <li><a href="#past">Past drops</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a class="btn btn-pink btn-sm" href="#alerts">Get drop alerts</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero wrap" id="top">
+    <div class="hero-copy">
+      <p class="eyebrow lime" id="hero-eyebrow">Drop 03</p>
+      <h1 class="display" id="hero-title">Hand-hooked.<br>Never <span class="pink">mass-made.</span></h1>
+      <p class="lede" data-setting="intro">Bold crochet pieces released in small, numbered drops. When the spots are gone, they're gone.</p>
+      <div class="countdown-block">
+        <p class="count-label" id="count-label">Pre-orders open in</p>
+        <div class="countdown" id="countdown" role="timer" aria-live="off">
+          <div><span id="cd-d">00</span><small>Days</small></div>
+          <div><span id="cd-h">00</span><small>Hrs</small></div>
+          <div><span id="cd-m">00</span><small>Min</small></div>
+          <div><span id="cd-s">00</span><small>Sec</small></div>
+        </div>
+      </div>
+      <div class="hero-ctas">
+        <a class="btn btn-pink btn-lg" id="hero-cta" href="#drop">Shop the drop</a>
+        <a class="btn btn-ghost btn-lg" href="#instock">In stock now</a>
+      </div>
+    </div>
+    <div class="hero-media">
+      <img id="hero-img" src="images/products/blanket-cranberry-closeup.jpg" alt="Close-up of a hand-crocheted chunky cranberry and cream blanket" width="1050" height="1400">
+      <span class="sticker">100% hand made</span>
+    </div>
+  </section>
+
+  <section class="section wrap" id="drop" aria-labelledby="drop-h">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow lime" id="drop-eyebrow">Drop 03</p>
+        <h2 id="drop-h" class="h2">In this drop</h2>
+      </div>
+      <p class="muted" id="drop-note">Limited spots per piece. Reserve with a deposit; the balance is due before shipping.</p>
+    </div>
+    <div class="grid cards-3" id="drop-grid"><p class="muted">Loading the drop…</p></div>
+  </section>
+
+  <section class="section light" id="instock" aria-labelledby="stock-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="stock-h" class="h2">In stock now</h2>
+        <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+      </div>
+      <div class="grid cards-4" id="stock-grid"></div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="custom" aria-labelledby="custom-h">
+    <div class="split">
+      <div>
+        <p class="eyebrow lime">Made just for you</p>
+        <h2 id="custom-h" class="h2">Custom orders</h2>
+        <p class="lede sm">Want a blanket in your team colors or a hat to match your coat? Tell Ashley what you're dreaming of and she'll reply with a quote and timing.</p>
+        <div class="grid cards-2" id="custom-grid"></div>
+      </div>
+      <form class="card form" id="request-form" novalidate>
+        <h3 class="h3">Request a custom piece</h3>
+        <div class="field-row">
+          <label>Name<input name="name" type="text" autocomplete="name" required></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required></label>
+        </div>
+        <label>What would you like?
+          <select name="item" id="request-item">
+            <option>Custom chunky blanket</option>
+            <option>Custom hat</option>
+            <option>Something else</option>
+          </select>
+        </label>
+        <label>Colors, size and any details<textarea name="details" rows="4" required></textarea></label>
+        <label>Needed by (optional)<input name="needed_by" type="date"></label>
+        <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn btn-pink btn-block" type="submit">Send request</button>
+        <p class="form-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="section wrap" id="past" aria-labelledby="past-h">
+    <h2 id="past-h" class="h2">Past &amp; upcoming drops</h2>
+    <div class="grid cards-3" id="drops-grid"></div>
+  </section>
+
+  <section class="section wrap" id="faq" aria-labelledby="faq-h">
+    <h2 id="faq-h" class="h2">FAQ</h2>
+    <div class="faq">
+      <details open><summary>How do pre-orders work?</summary><p>Each drop has a limited number of spots per piece. Tap <strong>Pre-order</strong>, pick your color and size, and pay securely through Stripe. Ashley starts making your piece after the drop closes, and you'll get progress updates on Instagram and TikTok.</p></details>
+      <details><summary>What if I pay a deposit?</summary><p>Some pieces let you reserve with a deposit. Ashley will email you a link for the balance before your piece ships.</p></details>
+      <details><summary>When will my order ship?</summary><p>In-stock items ship within 2–3 business days. Each pre-order piece shows its expected ship date. <span data-setting="shipping_note"></span></p></details>
+      <details><summary>Will the hat fit over locs or braids?</summary><p>Yes. Many styles come in roomier sizes made for locs, braids and twists. Add a note at checkout if you'd like a custom fit.</p></details>
+      <details><summary>How do I care for my piece?</summary><p>Hand wash cold and lay flat to dry. Chenille blankets can go on a gentle cycle in a laundry bag. No high heat, please!</p></details>
+      <details><summary>Can I cancel or return?</summary><p>Every piece is made by hand, so pre-orders and custom orders can't be returned once Ashley starts. If something isn't right, email <a data-setting-href="contact_email" href="#"><span data-setting="contact_email">us</span></a> and we'll make it right.</p></details>
+    </div>
+  </section>
+
+  <section class="alerts" id="alerts" aria-labelledby="alerts-h">
+    <div class="wrap split">
+      <div>
+        <h2 id="alerts-h" class="display sm">Don't miss the next drop.</h2>
+        <p class="lede sm dark">Drop alerts get the link before everyone else.</p>
+      </div>
+      <form class="alerts-form" id="alerts-form" novalidate>
+        <label for="alert-email">Email</label>
+        <div class="inline">
+          <input id="alert-email" name="email" type="email" autocomplete="email" placeholder="you@email.com" required>
+          <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn btn-dark" type="submit">Notify me</button>
+        </div>
+        <p class="form-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <div>
+      <p class="logo sm"><span data-setting="site_name">The Loop Drop</span><span class="dot">.</span> <span class="by">by Ashley</span></p>
+      <p class="muted small">Every piece hand-hooked, one loop at a time.</p>
+    </div>
+    <ul class="social" id="social"></ul>
+  </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-name" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card">
+    <button class="modal-close" data-close aria-label="Close">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+    </button>
+    <div class="modal-media">
+      <img id="m-img" src="" alt="">
+      <div class="thumbs" id="m-thumbs"></div>
+    </div>
+    <div class="modal-body">
+      <p class="eyebrow lime" id="m-code"></p>
+      <h2 class="h2" id="m-name"></h2>
+      <p class="price" id="m-price"></p>
+      <p id="m-desc"></p>
+      <dl class="specs" id="m-specs"></dl>
+      <div id="m-spots"></div>
+      <div id="m-cta"></div>
+      <p class="muted small" id="m-note"></p>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

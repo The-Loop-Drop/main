@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin · The Loop Drop</title>
+<link rel="icon" href="../images/brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+  body { background: #F5F2EE; color: #111; }
+  a { color: #B0125A; } a:hover { color: #111; }
+  .bar { background: #111; color: #F5F2EE; }
+  .bar .wrap { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding-top: 16px; padding-bottom: 16px; }
+  .bar a.logo { color: #F5F2EE; }
+  .tag { display: inline-block; font-size: 13px; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: #333; color: #fff; }
+  .tag.ok { background: #C6F432; color: #111; } .tag.warn { background: #FFD4E5; color: #8A0A3D; }
+  .panel { background: #fff; border: 1px solid #E2DBD1; border-radius: 24px; padding: 24px; margin-top: 24px; }
+  .panel h2 { font: 400 24px/1.1 var(--display); text-transform: uppercase; margin: 0 0 6px; }
+  .panel > p { margin: 0 0 16px; color: #4A4540; }
+  .quick { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+  .quick a { display: flex; flex-direction: column; gap: 4px; padding: 16px; border: 2px solid #111; border-radius: 18px; text-decoration: none; color: #111; font-weight: 700; min-height: 44px; }
+  .quick a span { font-weight: 400; font-size: 14px; color: #4A4540; }
+  .quick a:hover { background: #111; color: #C6F432; } .quick a:hover span { color: #ddd; }
+  .stats { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+  .stat { background: #F5F2EE; border-radius: 16px; padding: 12px 18px; min-width: 120px; }
+  .stat b { display: block; font: 400 28px/1.1 var(--display); }
+  .stat span { font-size: 13px; color: #4A4540; }
+  .tbl-wrap { overflow-x: auto; border: 1px solid #E2DBD1; border-radius: 16px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 760px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #EEE7DD; vertical-align: middle; }
+  th { background: #111; color: #fff; font-weight: 700; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; }
+  td img { width: 48px; height: 48px; object-fit: cover; border-radius: 10px; background: #eee; }
+  .issues { margin: 0; padding-left: 18px; color: #8A0A3D; font-size: 14px; }
+  .good { color: #2E6B12; font-weight: 700; font-size: 14px; }
+  .drop-zone { border: 3px dashed #C9BFB2; border-radius: 20px; padding: 32px 20px; text-align: center; background: #FBF9F6; }
+  .drop-zone.over { border-color: #FF3E8A; background: #FFF0F6; }
+  .drop-zone p { margin: 6px 0; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+  .row label { display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 14px; flex: 1 1 260px; }
+  .check { flex-direction: row !important; align-items: center; gap: 8px !important; flex: 0 0 auto !important; min-height: 44px; }
+  .check input { width: 22px; height: 22px; min-height: 0; }
+  .uploads { display: grid; gap: 10px; margin-top: 16px; }
+  .up { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 10px; border: 1px solid #E2DBD1; border-radius: 16px; }
+  .up img { width: 64px; height: 64px; object-fit: cover; border-radius: 12px; background: #eee; }
+  .up .meta { flex: 1 1 220px; min-width: 0; }
+  .up code { display: block; font-size: 14px; word-break: break-all; background: #F5F2EE; padding: 6px 8px; border-radius: 8px; margin-top: 4px; }
+  .lib { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 12px; }
+  .lib figure { margin: 0; border: 1px solid #E2DBD1; border-radius: 14px; overflow: hidden; background: #fff; }
+  .lib img { width: 100%; aspect-ratio: 1/1; object-fit: cover; background: #eee; }
+  .lib figcaption { padding: 8px; font-size: 12px; word-break: break-all; display: flex; flex-direction: column; gap: 6px; }
+  .btn-outline { border: 2px solid #111; color: #111; background: #fff; } .btn-outline:hover { background: #111; color: #fff; }
+  .note { font-size: 14px; color: #4A4540; }
+  .steps { margin: 0; padding-left: 20px; } .steps li { margin: 6px 0; }
+  details.help summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+  input, select, textarea { border-color: #CFC6BA; }
+  .msg { font-weight: 700; margin: 8px 0 0; } .msg.err { color: #B0125A; } .msg.ok { color: #2E6B12; }
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="logo sm" href="../">The Loop Drop<span class="dot">.</span> <span class="by">admin</span></a>
+    <span class="tag" id="source-tag">Loading…</span>
+  </div>
+</header>
+
+<main class="wrap" style="padding-bottom: 64px">
+
+  <section class="panel" aria-labelledby="q-h">
+    <h2 id="q-h">Quick links</h2>
+    <p>Everything you need to run a drop, in one place.</p>
+    <div class="quick" id="quick"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="check-h">
+    <h2 id="check-h">Shop check</h2>
+    <p>This reads the Google Sheet exactly like the website does and flags anything that needs fixing. Changes to the sheet show up here (and on the site) within a minute or two. <button class="btn btn-sm btn-outline" id="refresh" type="button">Refresh</button></p>
+    <div class="stats" id="stats"></div>
+    <div id="settings-issues"></div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Photo</th><th>Product</th><th>Status</th><th>Price</th><th>Spots left</th><th>Checkout</th><th>To fix</th></tr></thead>
+      <tbody id="rows"><tr><td colspan="7">Loading…</td></tr></tbody>
+    </table></div>
+  </section>
+
+  <section class="panel" aria-labelledby="up-h">
+    <h2 id="up-h">Upload product photos</h2>
+    <p>Photos are shrunk for fast loading and saved to the website. Copy the path it gives you into the <strong>image_1</strong>, <strong>image_2</strong> or <strong>image_3</strong> column in the sheet.</p>
+    <details class="help" id="token-box">
+      <summary>Connect to GitHub (one time per device)</summary>
+      <div class="row">
+        <label>GitHub access token<input type="password" id="token" autocomplete="off" placeholder="github_pat_…"></label>
+        <label class="check"><input type="checkbox" id="remember" checked> Remember on this device</label>
+        <button class="btn btn-dark" type="button" id="save-token">Save</button>
+      </div>
+      <p class="note">Make a <em>fine-grained token</em> on GitHub with access to only this website's repository and <strong>Contents: Read and write</strong>. Step-by-step instructions are in the setup guide. Never share this token.</p>
+      <p class="msg" id="token-msg" role="status"></p>
+    </details>
+    <div class="drop-zone" id="zone">
+      <p><strong>Drag photos here</strong> or</p>
+      <label class="btn btn-pink" for="files" style="cursor:pointer">Choose photos</label>
+      <input type="file" id="files" accept="image/*" multiple class="hp">
+      <p class="note">JPG, PNG or HEIC from your phone. Up to 10 at a time.</p>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <label>Name photos after (optional)<input type="text" id="prefix" placeholder="e.g. ruffle-santa"></label>
+    </div>
+    <div class="uploads" id="uploads" aria-live="polite"></div>
+    <h3 class="h3" style="margin-top:28px">Photo library</h3>
+    <p class="note">Photos already on the website. <button class="btn btn-sm btn-outline" type="button" id="load-lib">Show photos</button></p>
+    <div class="lib" id="lib"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="time-h">
+    <h2 id="time-h">Drop time helper</h2>
+    <p>Pick a date and time, then copy the result into <strong>drop_opens</strong> or <strong>drop_closes</strong> in the Settings tab.</p>
+    <div class="row">
+      <label>Date and time (your local time)<input type="datetime-local" id="dt"></label>
+      <label>Paste this into the sheet<input type="text" id="dt-out" readonly></label>
+      <button class="btn btn-dark" type="button" data-copy="#dt-out">Copy</button>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="how-h">
+    <h2 id="how-h">How to…</h2>
+    <details class="help"><summary>Add a new product</summary><ol class="steps">
+      <li>Upload its photos above and copy the paths.</li>
+      <li>In Stripe, create a Payment Link for it (see the setup guide) and copy the link.</li>
+      <li>Add a row to the <strong>Products</strong> tab: give it a unique <strong>id</strong> (like <code>pumpkin-beret-2</code>), name, status, price, photos and the Stripe link.</li>
+      <li>Click <strong>Refresh</strong> here to check it. It's live on the site at the same time.</li>
+    </ol></details>
+    <details class="help"><summary>Launch a new drop</summary><ol class="steps">
+      <li>Add the drop to the <strong>Drops</strong> tab with status <strong>Current</strong>, and change the old one to <strong>Past</strong>.</li>
+      <li>In <strong>Settings</strong>, update <strong>current_drop</strong>, <strong>drop_opens</strong>, <strong>drop_closes</strong> and <strong>announcement</strong>.</li>
+      <li>Set each new piece's status to <strong>Pre-order</strong> and its <strong>drop</strong> to the new number.</li>
+      <li>Email your drop-alert list the night before. Pre-order buttons unlock automatically at the opening time.</li>
+    </ol></details>
+    <details class="help"><summary>Record a sale or claimed spot</summary><ol class="steps">
+      <li>When Stripe emails you about a payment, add 1 to <strong>spots_claimed</strong> for that piece.</li>
+      <li>For in-stock items, lower <strong>spots_total</strong> (how many you have). At 0 the item shows Sold out.</li>
+      <li>Tip: also set "Limit the number of payments" on each Stripe link so a piece can never be oversold.</li>
+    </ol></details>
+    <details class="help"><summary>Hide a product without deleting it</summary><p>Type <strong>no</strong> in its <strong>show</strong> column.</p></details>
+  </section>
+</main>
+
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

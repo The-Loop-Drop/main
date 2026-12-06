@@ -1,0 +1,17 @@
+key,value,notes
+site_name,The Loop Drop,Brand name shown in the header and footer
+tagline,Hand-hooked. Never mass-made.,Big headline on the home page
+intro,"Bold crochet pieces released in small, numbered drops. When the spots are gone, they're gone.",Text under the headline
+announcement,Drop 03 pre-orders are open · Limited spots,Lime bar at the very top. Leave blank to hide.
+current_drop,03,Must match a drop number in the Drops tab
+drop_opens,2026-12-05T19:00:00-06:00,"When pre-orders open (date, time and -06:00 for Central time)"
+drop_closes,2026-12-14T23:59:00-06:00,When pre-orders close
+hero_image,images/products/blanket-cranberry-closeup.jpg,Big photo at the top
+instagram_url,https://www.instagram.com/ashleys.colorful.creations,
+tiktok_url,https://www.tiktok.com/@ashleyscolorfulcreation1,
+facebook_url,https://www.facebook.com/profile.php?id=61561461421507,
+books_url,https://ashleyscolorfulcreations.com/,Link to Ashley's book shop
+alerts_form_endpoint,,Formspree URL for drop alert sign-ups (see setup guide)
+request_form_endpoint,,Formspree URL for custom order requests
+contact_email,[EMAIL],Shown in the FAQ and footer
+shipping_note,"Ships from [CITY, STATE] via USPS. Shipping is added at checkout.",Shown in the FAQ
