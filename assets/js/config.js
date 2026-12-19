@@ -9,7 +9,7 @@ window.LOOP_CONFIG = {
   // The long ID in your Google Sheet's address:
   // https://docs.google.com/spreadsheets/d/THIS_PART_IS_THE_ID/edit
   // Leave it blank to use the sample files in /data instead.
-  SHEET_ID: "",
+  SHEET_ID: "1oN_YSpQIPmkJQm-w2c0tmrD9uZrkVgYr7pfsoWYHAwg",
 
   // Tab names inside the Google Sheet (must match exactly).
   TABS: { products: "Products", drops: "Drops", settings: "Settings" },
